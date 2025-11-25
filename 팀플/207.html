@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YUSINSA - 선배</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Stylish&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #222;
+        --secondary: #666;
+        --highlight: #d32f2f;
+        --background: #fff;
+        --border: #e0e0e0;
+        --green-main: #2e7d32;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Noto Sans KR', sans-serif;
+        background-color: var(--background);
+        color: var(--primary);
+      }
+
+      /* 헤더 스타일 */
+      header {
+        height: 64px;
+        border-bottom: 10px solid #e6e6e6;
+        background: var(--green-main);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        justify-content: space-between;
+      }
+      .left-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .left-area h1 {
+        margin: 0;
+        font-family: 'Stylish', sans-serif;
+        font-size: 1.5em;
+      }
+      .home-btn {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .home-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      nav ul {
+        display: flex;
+        gap: 100px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      nav a:hover {
+        color: #dcedc8;
+      }
+      .right-space {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .header-btn {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: background 0.2s;
+      }
+      .header-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .header-icon {
+        color: #fff;
+        font-size: 20px;
+        text-decoration: none;
+        padding: 4px;
+        transition: color 0.2s;
+      }
+      .header-icon:hover {
+        color: #dcedc8;
+      }
+
+      /* 로그인 UI 스타일 */
+      .user-welcome {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #fff;
+      }
+      .user-welcome span {
+        color: #dcedc8;
+      }
+      .user-welcome a {
+        text-decoration: none;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background-color: #d32f2f;
+        color: #fff;
+        border: 1px solid #d32f2f;
+        transition: all 0.3s;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .user-welcome a:hover {
+        background-color: #b71c1c;
+        border-color: #b71c1c;
+      }
+
+      /* 메인 레이아웃 */
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 5%;
+      }
+      .product-detail-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        max-width: 1200px;
+        width: 100%;
+      }
+      .product-image-area {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .main-image {
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .product-info-area {
+        display: flex;
+        flex-direction: column;
+      }
+      .product-info-area h2 {
+        font-size: 2.8em;
+        margin: 0;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 15px;
+        font-weight: 500;
+      }
+      .product-info-area .subtitle {
+        font-size: 1.1em;
+        color: var(--secondary);
+        margin-top: 5px;
+        margin-bottom: 20px;
+      }
+      .price-group {
+        border-top: 1px solid var(--border);
+        padding-top: 15px;
+      }
+      .price-group .discount-rate {
+        color: var(--highlight);
+        font-weight: bold;
+        font-size: 1.2em;
+        margin-right: 10px;
+      }
+      .original-price {
+        font-size: 1.2em;
+        color: var(--secondary);
+        text-decoration: line-through;
+        margin-right: 10px;
+      }
+      .price {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: var(--primary);
+      }
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+      }
+      .option-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px 0;
+      }
+      .option-group label {
+        font-weight: 700;
+        min-width: 80px;
+      }
+      .option-group select,
+      .quantity-selector {
+        width: 100%;
+        max-width: 250px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+      }
+      .quantity-selector {
+        display: flex;
+        align-items: center;
+        max-width: 140px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        padding: 0;
+      }
+      .quantity-selector button {
+        background: none;
+        border: none;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+        cursor: pointer;
+        color: var(--primary);
+        transition: background-color 0.2s;
+      }
+      .quantity-selector button:hover {
+        background: #f2f2f2;
+      }
+      .quantity-selector input {
+        text-align: center;
+        border: none;
+        flex-grow: 1;
+        height: 40px;
+        font-size: 1.1em;
+        width: 50px;
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+      .total-price {
+        margin-top: 30px;
+        font-size: 1.6em;
+        font-weight: bold;
+        text-align: right;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+      }
+      .buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .buttons button {
+        flex: 1;
+        padding: 18px;
+        border-radius: 0;
+        border: none;
+        font-size: 1.1em;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .buy-btn {
+        background-color: var(--primary);
+        color: var(--background);
+      }
+      .cart-btn {
+        background-color: var(--secondary);
+        color: var(--background);
+      }
+      .buy-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        background-color: #1b5e20;
+      }
+      .cart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        background-color: #555;
+      }
+      .additional-info {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px dashed var(--border);
+        font-size: 0.9em;
+        color: var(--secondary);
+        line-height: 1.8;
+      }
+      .additional-info strong {
+        color: var(--primary);
+      }
+
+      /* 상세 정보 확장 섹션 */
+      .product-description-extended {
+        margin-top: 60px;
+        max-width: 1200px;
+        width: 100%;
+        padding: 30px 0;
+        border-top: 1px solid var(--border);
+      }
+      .product-description-extended h3 {
+        font-size: 1.8em;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+      }
+      .product-description-extended p,
+      .product-description-extended ul {
+        line-height: 1.8;
+        color: var(--secondary);
+        font-size: 1.1em;
+      }
+      .product-description-extended ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      .product-description-extended li::before {
+        content: '✓';
+        color: var(--green-main);
+        font-weight: bold;
+        display: inline-block;
+        width: 1.5em;
+        margin-left: -1.5em;
+      }
+
+      /* 푸터 스타일 */
+      .footer {
+        background-color: var(--green-main);
+        color: white;
+        padding: 30px 20px;
+        font-size: 14px;
+        margin-top: 60px;
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+      }
+      .footer-section-left {
+        order: 1;
+      }
+      .footer-section-center {
+        order: 2;
+        text-align: center;
+      }
+      .footer-section-right {
+        order: 3;
+        text-align: right;
+      }
+      .footer-container h4 {
+        font-size: 16px;
+        margin-top: 0;
+        margin-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 10px;
+      }
+      .footer-container p {
+        margin: 8px 0;
+        line-height: 1.6;
+      }
+
+      /* 반응형 디자인 */
+      @media (max-width: 768px) {
+        .product-detail-container {
+          grid-template-columns: 1fr;
+        }
+        .product-info-area {
+          margin-top: 20px;
+        }
+        .footer-container {
+          flex-direction: column;
+          align-items: center;
+        }
+        .footer-section {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="left-area" onclick="location.href='홈페이지.html'">
+        <h1>YUSINSA</h1>
+        <a class="home-btn" href="홈페이지.html">홈으로</a>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="outer.html">Outer</a></li>
+          <li><a href="jun.html">상의</a></li>
+          <li><a href="hee.html">하의</a></li>
+          <li><a href="hyuk.html">악세</a></li>
+        </ul>
+      </nav>
+      <div class="right-space">
+        <div id="loggedOutButtons" style="display: flex; gap: 12px">
+          <a href="signup.html" class="header-btn">회원가입</a>
+          <a href="login.html" class="header-btn">로그인</a>
+        </div>
+        <div class="user-welcome" id="loggedInWelcome" style="display: none">
+          <span id="userNameDisplay"></span>
+          <a id="logoutBtn">로그아웃</a>
+        </div>
+        <a href="cart.html" class="header-icon">🛒</a>
+        <a href="search.html" class="header-icon">🔍</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="product-detail-container">
+        <div class="product-image-area">
+          <img
+            id="main-product-image"
+            class="main-image"
+            src="https://cf.product-image.s.zigzag.kr/original/d/2025/4/11/37542_202504111623140053_79962.png?width=400&height=400&quality=80&format=webp"
+            alt="선배"
+          />
+        </div>
+        <div class="product-info-area">
+          <h2>선배</h2>
+          <p class="subtitle">존경과 애정을 가득 담은 메시지 티셔츠</p>
+          <div class="price-group">
+            <span class="discount-rate">17% 할인</span>
+            <p class="original-price">₩36,000</p>
+            <p class="price">₩30,000</p>
+          </div>
+          <div class="options">
+            <div class="option-group">
+              <label for="size-select">사이즈</label>
+              <select id="size-select">
+                <option value="">옵션 선택</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="color-select">색상</label>
+              <select id="color-select">
+                <option value="">옵션 선택</option>
+                <option value="black">블랙</option>
+                <option value="white">화이트</option>
+                <option value="navy">네이비</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="quantity">수량</label>
+              <div class="quantity-selector">
+                <button id="minus-btn">-</button>
+                <input type="text" id="quantity-input" value="1" readonly />
+                <button id="plus-btn">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="total-price">
+            총 상품 금액: ₩<span id="final-price">30,000</span>
+          </div>
+          <div class="buttons">
+            <button class="buy-btn">구매하기</button>
+            <button class="cart-btn" id="add-to-cart-btn">장바구니 담기</button>
+          </div>
+          <div class="additional-info">
+            <p>
+              <strong>배송:</strong> 전국 무료배송 (제주/도서산간 지역 추가 비용
+              발생)
+              <br />
+              <strong>고객센터:</strong> 02-1234-5678 (평일 10:00~17:00)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-description-extended">
+        <h3>상품 상세 정보</h3>
+        <p>
+          <strong>"선배"</strong>라는 단어 하나로 선배님에 대한 존경과 애정을
+          표현하는 위트 있는 반팔티입니다.<br />
+          학교 선배, 직장 선배, 인생 선배 등 존경하는 분에게 마음을 전하거나,
+          스스로에게 '인생의 선배'가 되겠다는 다짐을 담아 입기 좋습니다.
+        </p>
+        <p>
+          <strong>· 디자인 특징</strong><br />
+          심플하지만 강력한 타이포그래피 디자인으로 시선을 사로잡으며, 유행을
+          타지 않는 베이직한 핏으로 언제 어디서나 편하게 착용 가능합니다.
+        </p>
+        <ul>
+          <li>부드럽고 시원한 프리미엄 코튼 소재 사용</li>
+          <li>여름철 쾌적한 착용감을 선사하는 우수한 통기성</li>
+          <li>깔끔한 마감 처리로 높은 내구성과 퀄리티 자랑</li>
+        </ul>
+        <p>
+          <strong>· 취급 시 주의사항</strong><br />
+          - 미온수에 중성세제를 사용하여 손세탁을 권장합니다.<br />
+          - 세탁 시 프린팅 부분이 손상되지 않도록 주의해주세요.<br />
+          - 탈색의 우려가 있으니 염소계 표백제 사용은 피해주세요.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-section footer-section-left">
+          <h4>무통장입금계좌</h4>
+          <p>유한은행 202507041-01-02</p>
+          <p>예금주 유신사</p>
+        </div>
+        <div class="footer-section footer-section-center">
+          <h4>유신사</h4>
+          <p>경기도 부천시 경인로 590</p>
+          <p>이메일: yushinsa@example.com</p>
+          <p>&copy; 2025 Yushinsa. All rights reserved.</p>
+        </div>
+        <div class="footer-section footer-section-right">
+          <h4>고객센터 문의: 카카오채널 유신사</h4>
+          <p>전화 상담은 받지 않습니다.</p>
+          <p>평일 09:00 - 18:00 (점심시간 12:00 - 13:00)</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // === 1. 장바구니 유틸리티 ===
+      function getCart() {
+        return JSON.parse(localStorage.getItem('cartItems')) || [];
+      }
+      function saveCart(cart) {
+        localStorage.setItem('cartItems', JSON.stringify(cart));
+      }
+
+      // === 2. UI 설정 및 이벤트 ===
+      document.addEventListener('DOMContentLoaded', () => {
+        setupLoginUI(); // 로그인 상태 확인
+
+        const quantityInput = document.getElementById('quantity-input');
+        const finalPriceSpan = document.getElementById('final-price');
+        const basePrice = 30000; // [설정] 선배 가격
+
+        // 가격 계산 함수
+        const updatePrice = () => {
+          finalPriceSpan.textContent = (
+            parseInt(quantityInput.value) * basePrice
+          ).toLocaleString();
+        };
+
+        // 수량 버튼 이벤트
+        document.getElementById('plus-btn').addEventListener('click', () => {
+          quantityInput.value = parseInt(quantityInput.value) + 1;
+          updatePrice();
+        });
+
+        document.getElementById('minus-btn').addEventListener('click', () => {
+          if (parseInt(quantityInput.value) > 1) {
+            quantityInput.value = parseInt(quantityInput.value) - 1;
+            updatePrice();
+          }
+        });
+
+        // [핵심] 장바구니 담기 버튼 클릭
+        const cartBtn = document.getElementById('add-to-cart-btn');
+        cartBtn.addEventListener('click', () => {
+          // 1) 로그인 체크
+          if (localStorage.getItem('isLoggedIn') !== 'true') {
+            alert('장바구니에 담으려면 로그인이 필요합니다.');
+            window.location.href = 'login.html';
+            return;
+          }
+
+          // 2) 옵션 선택 확인
+          const size = document.getElementById('size-select').value;
+          const color = document.getElementById('color-select').value;
+          const quantity = parseInt(quantityInput.value);
+
+          if (!size || !color) {
+            alert('사이즈와 색상을 선택해주세요.');
+            return;
+          }
+
+          // 3) 저장할 상품 데이터 생성 (선배 전용 데이터)
+          const cartItem = {
+            cartId: Date.now(), // 고유값
+            id: 1007, // 선배 고유 ID
+            name: '선배',
+            img: 'https://cf.product-image.s.zigzag.kr/original/d/2025/4/11/37542_202504111623140053_79962.png?width=400&height=400&quality=80&format=webp',
+            price: basePrice,
+            size: size,
+            color: color,
+            quantity: quantity,
+          };
+
+          // 4) 로컬 스토리지에 저장
+          let cart = getCart();
+          cart.push(cartItem);
+          saveCart(cart);
+
+          // 5) 확인 메시지
+          if (
+            confirm(
+              '장바구니에 상품을 담았습니다. 장바구니로 이동하시겠습니까?'
+            )
+          ) {
+            window.location.href = 'cart.html';
+          }
+        });
+      });
+
+      // === 3. 로그인 UI 변경 함수 ===
+      function setupLoginUI() {
+        const loggedOutButtons = document.getElementById('loggedOutButtons');
+        const loggedInWelcome = document.getElementById('loggedInWelcome');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const storedName = localStorage.getItem('userName');
+
+        if (isLoggedIn === 'true' && storedName) {
+          loggedOutButtons.style.display = 'none';
+          loggedInWelcome.style.display = 'flex';
+          userNameDisplay.textContent = `${storedName}님`;
+        } else {
+          loggedOutButtons.style.display = 'flex';
+          loggedInWelcome.style.display = 'none';
+        }
+
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userName');
+            alert('로그아웃되었습니다.');
+            window.location.reload(); // 새로고침
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

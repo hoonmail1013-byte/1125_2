@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>YUSINSA - 바이오스톤 워싱 섬머 쿨 와이드 데님 팬츠</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Stylish&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #222;
+        --secondary: #666;
+        --highlight: #d32f2f;
+        --background: #fff;
+        --border: #e0e0e0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Noto Sans KR', sans-serif;
+        background-color: var(--background);
+        color: var(--primary);
+      }
+
+      /* 헤더 (기존 디자인 유지) */
+      header {
+        height: 64px;
+        border-bottom: 10px solid #e6e6e6;
+        background: #2e7d32;
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        justify-content: space-between;
+      }
+      .left-area {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .left-area h1 {
+        margin: 0;
+        font-family: 'Stylish', sans-serif;
+        font-size: 1.5em;
+        cursor: pointer;
+      }
+      .home-btn {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .home-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      nav ul {
+        display: flex;
+        gap: 100px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      nav a:hover {
+        color: #dcedc8;
+      }
+      .right-space {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .header-btn {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: background 0.2s;
+      }
+      .header-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .header-icon {
+        color: #fff;
+        font-size: 20px;
+        text-decoration: none;
+        padding: 4px;
+        transition: color 0.2s;
+      }
+      .header-icon:hover {
+        color: #dcedc8;
+      }
+
+      /* 새로운 미니멀 디자인 */
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 5%;
+      }
+      .product-detail-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        max-width: 1200px;
+        width: 100%;
+      }
+      .product-image-area {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .main-image {
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .product-info-area {
+        display: flex;
+        flex-direction: column;
+      }
+      .product-info-area h2 {
+        font-size: 2.8em;
+        margin: 0;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 15px;
+        font-weight: 500;
+      }
+      .product-info-area .subtitle {
+        font-size: 1.1em;
+        color: var(--secondary);
+        margin-top: 5px;
+        margin-bottom: 20px;
+      }
+      .price-group {
+        border-top: 1px solid var(--border);
+        padding-top: 15px;
+      }
+      .price-group .discount-rate {
+        color: var(--highlight);
+        font-weight: bold;
+        font-size: 1.2em;
+        margin-right: 10px;
+      }
+      .original-price {
+        font-size: 1.2em;
+        color: var(--secondary);
+        text-decoration: line-through;
+        margin-right: 10px;
+      }
+      .price {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: var(--primary);
+      }
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+      }
+      .option-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px 0;
+      }
+      .option-group label {
+        font-weight: 700;
+        min-width: 80px;
+      }
+      .option-group select,
+      .quantity-selector {
+        width: 100%;
+        max-width: 250px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+      }
+      .quantity-selector {
+        display: flex;
+        align-items: center;
+        max-width: 140px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+      }
+      .quantity-selector button {
+        background: none;
+        border: none;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+        cursor: pointer;
+        color: var(--primary);
+        transition: background-color 0.2s;
+      }
+      .quantity-selector button:hover {
+        background: #f2f2f2;
+      }
+      .quantity-selector input {
+        text-align: center;
+        border: none;
+        flex-grow: 1;
+        height: 40px;
+        font-size: 1.1em;
+        width: 50px;
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+
+      .total-price {
+        margin-top: 30px;
+        font-size: 1.6em;
+        font-weight: bold;
+        text-align: right;
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+      }
+      .buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .buttons button {
+        flex: 1;
+        padding: 18px;
+        border-radius: 0;
+        border: none;
+        font-size: 1.1em;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .buy-btn {
+        background-color: var(--primary);
+        color: var(--background);
+      }
+      .cart-btn {
+        background-color: var(--secondary);
+        color: var(--background);
+      }
+      .buy-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        background-color: #1b5e20;
+      }
+      .cart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        background-color: #555;
+      }
+
+      .additional-info {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px dashed var(--border);
+        font-size: 0.9em;
+        color: var(--secondary);
+        line-height: 1.8;
+      }
+      .additional-info strong {
+        color: var(--primary);
+      }
+      .product-description-extended {
+        margin-top: 60px;
+        max-width: 1200px;
+        width: 100%;
+        padding: 30px 0;
+        border-top: 1px solid var(--border);
+      }
+      .product-description-extended h3 {
+        font-size: 1.8em;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+      }
+      .product-description-extended p,
+      .product-description-extended ul {
+        line-height: 1.8;
+        color: var(--secondary);
+        font-size: 1.1em;
+      }
+      .product-description-extended ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      .product-description-extended li::before {
+        content: '✓';
+        color: #2e7d32;
+        font-weight: bold;
+        display: inline-block;
+        width: 1.5em;
+        margin-left: -1.5em;
+      }
+
+      /* 푸터 스타일 */
+      .footer {
+        background-color: #2e7d32;
+        color: white;
+        padding: 30px 20px;
+        font-size: 14px;
+        margin-top: 60px;
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .footer-section {
+        flex: 1;
+        min-width: 250px;
+      }
+      .footer-section-left {
+        order: 1;
+      }
+      .footer-section-center {
+        order: 2;
+        text-align: center;
+      }
+      .footer-section-right {
+        order: 3;
+        text-align: right;
+      }
+      .footer-container h4 {
+        font-size: 16px;
+        margin-top: 0;
+        margin-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 10px;
+      }
+      .footer-container p {
+        margin: 8px 0;
+        line-height: 1.6;
+      }
+
+      /* 반응형 디자인 */
+      @media (max-width: 768px) {
+        .product-detail-container {
+          grid-template-columns: 1fr;
+        }
+        .product-info-area {
+          margin-top: 20px;
+        }
+        .footer-container {
+          flex-direction: column;
+          align-items: center;
+        }
+        .footer-section {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="left-area" onclick="location.href='홈페이지.html'">
+        <h1>YUSINSA</h1>
+        <a class="home-btn" href="홈페이지.html">홈으로</a>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="outer.html">Outer</a></li>
+          <li><a href="jun.html">상의</a></li>
+          <li><a href="hee.html">하의</a></li>
+          <li><a href="hyuk.html">악세</a></li>
+        </ul>
+      </nav>
+      <div class="right-space">
+        <a href="signup.html" class="header-btn">회원가입</a>
+        <a href="login.html" class="header-btn">로그인</a>
+        <a href="cart.html" class="header-icon">🛒</a>
+        <a href="search.html" class="header-icon">🔍</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="product-detail-container">
+        <div class="product-image-area">
+          <img
+            id="main-product-image"
+            class="main-image"
+            src="https://image.msscdn.net/thumbnails/images/goods_img/20230310/3139444/3139444_16784326538226_big.jpg?w=1200"
+            alt="바이오스톤 워싱 섬머 쿨 와이드 데님 팬츠"
+          />
+        </div>
+        <div class="product-info-area">
+          <h2>바이오스톤 워싱 섬머 쿨 와이드 데님 팬츠</h2>
+          <p class="subtitle">여름철 청바지</p>
+          <div class="price-group">
+            <span class="discount-rate">14% 할인</span>
+            <p class="original-price">₩89,000</p>
+            <p class="price">₩87,120</p>
+          </div>
+          <div class="options">
+            <div class="option-group">
+              <label for="size-select">사이즈</label>
+              <select id="size-select">
+                <option value="">옵션 선택</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="color-select">색상</label>
+              <select id="color-select">
+                <option value="">옵션 선택</option>
+                <option value="blue">진청</option>
+                <option value="skyblue">연청</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="quantity">수량</label>
+              <div class="quantity-selector">
+                <button id="minus-btn">-</button>
+                <input type="text" id="quantity-input" value="1" readonly />
+                <button id="plus-btn">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="total-price">
+            총 상품 금액: ₩<span id="final-price">25,000</span>
+          </div>
+          <div class="buttons">
+            <button class="buy-btn">구매하기</button>
+            <button class="cart-btn">장바구니 담기</button>
+          </div>
+          <div class="additional-info">
+            <p>
+              <strong>배송:</strong> 전국 무료배송 (제주/도서산간 지역 추가 비용
+              발생)
+              <br />
+              <strong>고객센터:</strong> 02-1234-5678 (평일 10:00~17:00)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-description-extended">
+        <h3>상품 상세 정보</h3>
+        <p>
+        남녀 공용 여름철 와이드 핏의 청바지입니다.
+        </p>
+        <p>
+          <strong>· 디자인 특징</strong><br />
+          워싱 섬머 쿨 와이드 
+        </p>
+        <ul>
+          <li>면 소재</li>
+          <li>세탁 후에도 변형이 적은 견고한 원단</li>
+          <li>여름철에 입어도 시원한 소재</li>
+        </ul>
+        <p>
+          <strong>· 모델 착용 정보</strong><br />
+          (남) 182cm / 70kg, L 사이즈 착용<br />
+          (여) 165cm / 48kg, M 사이즈 착용
+        </p>
+        <p>
+          <strong>· 취급 시 주의사항</strong><br />
+          - 첫 세탁은 손 세탁 권장<br />
+          - 건조기 사용 금지<br />
+          - 중성세제 사용 가능
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-section footer-section-left">
+          <h4>무통장입금계좌</h4>
+          <p>유한은행 202507041-01-02</p>
+          <p>예금주 유신사</p>
+        </div>
+        <div class="footer-section footer-section-center">
+          <h4>유신사</h4>
+          <p>경기도 부천시 경인로 590</p>
+          <p>이메일: yushinsa@example.com</p>
+          <p>&copy; 2025 Yushinsa. All rights reserved.</p>
+        </div>
+        <div class="footer-section footer-section-right">
+          <h4>고객센터 문의: 카카오채널 유신사</h4>
+          <p>전화 상담은 받지 않습니다.</p>
+          <p>평일 09:00 - 18:00 (점심시간 12:00 - 13:00)</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 상품 이미지 갤러리 기능은 삭제됨
+
+      // 수량 및 가격 계산
+      const quantityInput = document.getElementById('quantity-input');
+      const minusBtn = document.getElementById('minus-btn');
+      const plusBtn = document.getElementById('plus-btn');
+      const finalPrice = document.getElementById('final-price');
+      const basePrice = 25000;
+
+      plusBtn.addEventListener('click', () => {
+        let quantity = parseInt(quantityInput.value);
+        quantityInput.value = quantity + 1;
+        updatePrice();
+      });
+
+      minusBtn.addEventListener('click', () => {
+        let quantity = parseInt(quantityInput.value);
+        if (quantity > 1) {
+          quantityInput.value = quantity - 1;
+          updatePrice();
+        }
+      });
+
+      function updatePrice() {
+        const quantity = parseInt(quantityInput.value);
+        const price = quantity * basePrice;
+        finalPrice.innerText = price.toLocaleString();
+      }
+    </script>
+  </body>
+</html>
